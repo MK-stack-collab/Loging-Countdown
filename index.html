@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+     .container{
+         display: flex;   
+         justify-content: center;
+         align-items: center;
+         height: 50vh;
+         flex-direction: column;
+         background: linear-gradient(to bottom, black, blue);
+         padding: 50px;
+         border-radius: 10px;
+         gap: 20px;
+         color: white;
+        }
+
+        label{
+            font-size: 4vh;
+
+        }
+
+        input{
+            padding: 6px;
+            border-radius: 5px;
+            outline-color: black;
+            border:none;
+        }
+
+        button{
+            padding: 10px;
+            border: 1px solid black;
+            border-radius: 4px;
+
+        }
+</style>
+<body>
+    <div class="container">
+        <label for="">Username:</label>
+        <input type="text" id="user-input" placeholder="Enter Username">
+
+        <label for="">Password:</label>
+        <input type="password" id="password-input" placeholder="Enter Password">
+
+        <button type="login" id="login-btn">Login</button>
+
+        <p id="info"></p>
+    </div>
+
+    <script>
+       const userInput = document.getElementById ('user-input')
+       const passwordInput = document.getElementById ('password-input')
+       const loginBtn = document.getElementById ('login-btn')
+       const info = document.getElementById ('info')
+
+       let enteredName = userInput.value
+       let enteredPassword = passwordInput.value
+       let attempts = 3
+
+
+       loginBtn.onclick = function () {
+
+        enteredName = "MK"
+        enteredPassword = "12345"
+
+        if(attempts === 0) {
+            info.textContent = "Account Locked"
+            return;
+        }
+        if(!userInput.value || !passwordInput.value) {
+            window.alert ("Input Username or Password")
+        }
+        else if (userInput.value === enteredName && 
+            passwordInput.value === enteredPassword 
+        ){ 
+
+        info.textContent = "Welcome"
+        }
+        else {
+            attempts--
+
+            if(attempts === 0) {
+                info.textContent = "Account Locked"
+                startTimer()
+            }
+
+            if(attempts>0){
+                info.innerText = "Username or Password Incorrect \n Attemps Left : " + attempts
+            }
+        }
+       }
+
+         let timerId = null
+
+         function startTimer () {
+            let timer = 50;
+            clearInterval(timerId)
+            info.textContent = `Account Locked. Try Again In ${timer}s`;
+
+            timerId = setInterval(() => {
+                timer --
+
+                if(timer>0 ) {
+                    info.innerText = `Account Locked. \n Try again in ${timer}s`
+                }else{
+                    clearInterval(timerId)
+                    attempts=3
+                    info.textContent = "You can try again now."
+                }
+            }, 1000);
+         }
+    </script>
+</body>
+</html>
