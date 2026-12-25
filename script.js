@@ -55,37 +55,46 @@ products[0].price = 5500
 console.log(products[1].name);
 console.log(products[0])
 
+//7
+function add (a,b) {
+    return a+b;
+}
 
-// function add (a,b) {
-//     return a+b;
-// }
+console.log(add(5,10));
 
-// console.log(add(5,10));
-
+//8
 const add = function(a,b) {
     return a+b;
 };
 
 console.log(add(5,10),add(20,30),add(100,200));
 
+
+//9
 const isAdult = (age) => age >= 18 ? true : false;
+
 console.log(isAdult(17));
 console.log(isAdult(20));
 
+//10
 function describe(students) {
     return `${students.name} is in ${students.class} and scored ${students.scores[0]}`;
 }
 console.log(describe(students));
 
 
+//11
 const isEven = (num) => num % 2 === 0
 console.log(isEven(5));
 
+
+//12
 const capitalize  = (word="unknown") => word[0].toUpperCase()+word.slice(1)
 console.log(capitalize());
 console.log(capitalize("hello "+"i'm "+"michael"));
 
 
+//13
 const maxOfThree = (a,b,c) => {
 let biggest = a;
 if(b>biggest) biggest = b;
@@ -94,6 +103,8 @@ return biggest;
 }
 console.log(maxOfThree(7,7,3));
 
+
+//14
 function sum  (numbers) {
     let total = 0;
     for (let i =0; i<numbers.length; i++) {   
@@ -106,12 +117,16 @@ function sum  (numbers) {
 
 console.log(sum([2,4]));
 
+
+//15
 function average(numbers){
             return sum (numbers)/numbers.length 
          }
 
     console.log(average([2,4]));
 
+
+    //16
 const inRange = (n ,low, high) => {
     if(n>=low && n<=high){
         return true;
@@ -127,6 +142,8 @@ console.log(inRange(10,1,10))
 console.log(inRange(0,1,10))
 
 
+
+//17
 const formatNaira = (amount) =>{
    return "₦" + amount.toLocaleString("en-NG")
 }
@@ -135,6 +152,8 @@ console.log(formatNaira(5000))
 console.log(formatNaira(1250000))
 console.log(formatNaira(750))
 
+
+//18
 const receiptLine = (item,price) => {
     return item +  " - " + formatNaira(price)
 }   
@@ -143,6 +162,8 @@ console.log(receiptLine("Rice", 5000))
 console.log(receiptLine("Beans", 3500))
 
 
+
+//19
 function sum  (numbers) {
     let total = 0;
     for (let i =0; i<numbers.length; i++) {   
@@ -153,6 +174,8 @@ function sum  (numbers) {
     return total;
 }
 
+
+//20
 const receiptTotal = (prices) => {
     return  "Total: " + formatNaira(sum(prices))
 }
